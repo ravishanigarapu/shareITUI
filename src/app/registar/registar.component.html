@@ -1,0 +1,71 @@
+<div class="signup-container">
+  <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+    <h2>Registration</h2>
+<!-- User Name -->
+<label>User Name</label>
+<input type="text" formControlName="userName">
+
+<div
+  class="error"
+  *ngIf="
+    signupForm.get('userName')?.touched &&
+    signupForm.get('userName')?.invalid
+  "
+>
+  User name is required.
+</div>
+    <!-- First Name -->
+    <label>First Name</label>
+    <input type="text" formControlName="firstName">
+    <div class="error" *ngIf="signupForm.get('firstName')?.touched && signupForm.get('firstName')?.invalid">
+      First name is required.
+    </div>
+
+    <!-- Last Name -->
+    <label>Last Name</label>
+    <input type="text" formControlName="lastName">
+    <div class="error" *ngIf="signupForm.get('lastName')?.touched && signupForm.get('lastName')?.invalid">
+      Last name is required.
+    </div>
+
+    <!-- Email -->
+    <label>Email ID</label>
+    <input type="email" formControlName="mailID">
+    <div class="error" *ngIf="signupForm.get('mailID')?.touched && signupForm.get('mailID')?.invalid">
+      Valid email is required.
+    </div>
+
+    <!-- Gender -->
+    <label>Gender</label>
+    <select formControlName="gender">
+      <option value="">Select Gender</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+    </select>
+    <div class="error" *ngIf="signupForm.get('gender')?.touched && signupForm.get('gender')?.invalid">
+      Gender is required.
+    </div>
+
+    <!-- Phone Number -->
+    <label>Phone Number</label>
+    <input type="text" formControlName="phoneNumber">
+    <div class="error" *ngIf="signupForm.get('phoneNumber')?.touched && signupForm.get('phoneNumber')?.invalid">
+      Enter valid 10‑digit phone number.
+    </div>
+
+    <label>DOB</label>
+    <input type="date" formControlName="dob">
+    <div class="error" *ngIf="signupForm.get('dob')?.touched && signupForm.get('dob')?.invalid">
+      Date of Birth is required.
+    </div>
+
+    <label>Password</label>
+    <input type="password" formControlName="password">
+    <div class="error" *ngIf="signupForm.get('password')?.touched && signupForm.get('password')?.invalid">
+      Password is required.
+    </div>
+
+    <button type="submit">Register</button>
+  </form>
+</div>
